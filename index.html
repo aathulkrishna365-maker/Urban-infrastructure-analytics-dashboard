@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Urban Infrastructure Analytics Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Urban Infrastructure Analytics Dashboard</h1>
+
+<p>Road Safety • Traffic Analysis • Smart City Monitoring</p>
+
+</header>
+
+<div class="container">
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+<h2><i class="fa-solid fa-city"></i> Dashboard</h2>
+
+<ul>
+
+<li><i class="fa-solid fa-house"></i> Home</li>
+
+<li><i class="fa-solid fa-chart-column"></i> Analytics</li>
+
+<li><i class="fa-solid fa-road"></i> Roads</li>
+
+<li><i class="fa-solid fa-car"></i> Traffic</li>
+
+<li><i class="fa-solid fa-triangle-exclamation"></i> Accidents</li>
+
+</ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+<!-- Dashboard Info -->
+
+<div class="info-bar">
+
+<div>
+
+<h2>Dashboard Overview</h2>
+
+<p>Real-Time Urban Infrastructure Monitoring</p>
+
+</div>
+
+<div class="status">
+
+<span class="online"></span>
+
+System Active
+
+</div>
+
+</div>
+
+<!-- Cards -->
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-database"></i>
+
+<h3>Total Records</h3>
+
+<h2>{{ total_records }}</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-map-location-dot"></i>
+
+<h3>States</h3>
+
+<h2>{{ total_states }}</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-city"></i>
+
+<h3>Cities</h3>
+
+<h2>{{ total_cities }}</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h3>Average Risk</h3>
+
+<h2>{{ avg_risk }}</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-car"></i>
+
+<h3>High Traffic</h3>
+
+<h2>{{ high_traffic }}</h2>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+<h3>Casualties</h3>
+
+<h2>{{ total_casualties }}</h2>
+
+</div>
+
+</div>
+
+<!-- Charts -->
+
+<div class="charts">
+
+<div class="chart-box">
+
+<h3>Road Type Distribution</h3>
+
+<canvas id="roadChart"></canvas>
+
+</div>
+
+<div class="chart-box">
+
+<h3>Traffic Density</h3>
+
+<canvas id="trafficChart"></canvas>
+
+</div>
+
+<div class="chart-box">
+
+<h3>Accident Severity</h3>
+
+<canvas id="severityChart"></canvas>
+
+</div>
+
+<div class="chart-box">
+
+<h3>Weather Analysis</h3>
+
+<canvas id="weatherChart"></canvas>
+
+</div>
+
+<div class="chart-box full">
+
+<h3>Top Cities</h3>
+
+<canvas id="cityChart"></canvas>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>
+
+Urban Infrastructure Analytics Dashboard |
+
+BCA Group Project |
+
+Developed using Flask • Pandas • Chart.js
+
+</p>
+
+</footer>
+
+</div>
+
+</div>
+
+<script>
+
+const roadLabels = {{ road_labels | tojson }};
+const roadValues = {{ road_values | tojson }};
+
+const trafficLabels = {{ traffic_labels | tojson }};
+const trafficValues = {{ traffic_values | tojson }};
+
+const severityLabels = {{ severity_labels | tojson }};
+const severityValues = {{ severity_values | tojson }};
+
+const weatherLabels = {{ weather_labels | tojson }};
+const weatherValues = {{ weather_values | tojson }};
+
+const cityLabels = {{ city_labels | tojson }};
+const cityValues = {{ city_values | tojson }};
+
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
